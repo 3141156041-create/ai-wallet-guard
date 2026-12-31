@@ -2,6 +2,13 @@
 
 [中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
 
+## 📥 下载直接使用 / Download & run
+
+- **免安装版**：到本仓库 **Releases** 下载 `ai-wallet-guard-windows.exe`（Windows）/ `ai-wallet-guard-macos` / `ai-wallet-guard-linux`，双击即用，无需 Python。
+- **源码一键启动**（需 Python 3.10+）：Windows 双击 `start-windows.bat`，macOS 双击 `start-mac.command`，Linux 运行 `./start-linux.sh`。
+- 打包与发布说明见 [PACKAGING.md](PACKAGING.md)。
+
+
 **装在电脑上的 AI 账单守门员**：本地记录各 AI 工具（Cursor / Claude / ChatGPT / DeepSeek / 本地模型…）的用量与花费，设预算上限，超支提醒，月底出省钱报告。数据只存本机一个 JSON 文件，不上传、不联网、零依赖。
 
 ## 为什么需要它
