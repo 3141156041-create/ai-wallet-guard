@@ -49,3 +49,10 @@ ai-wallet-guard --lang en report
 本地网关自动记账（改 Base URL 即接入）、异常循环熔断、智能路由降级到便宜/本地模型、图形面板。
 
 MIT License
+
+## Copyright & License
+
+Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create). Licensed under the MIT License (see
+`LICENSE`); copyright notice and watermark (`MUSE-WM-5abd1eda-f8445c21`) must be retained.
+Name/icon are not licensed under MIT. See `NOTICE.md`; verify integrity
+with `python pack_entry.py --verify-integrity`.

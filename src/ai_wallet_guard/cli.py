@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-5abd1eda-f8445c21
 """CLI: ai-wallet-guard [--lang zh] [--db path] <add|budget|check|report|list|sub|prices|demo>"""
 import argparse
 import os

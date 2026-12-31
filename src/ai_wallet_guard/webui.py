@@ -1,3 +1,5 @@
+# Copyright (c) 2026 离雨 / Muse (GitHub: 3141156041-create)
+# SPDX-License-Identifier: MIT · Watermark: MUSE-WM-5abd1eda-f8445c21
 """Clean minimal desktop window: local AI wallet guard.
 
 Zero dependencies. Serves the single-file page on 127.0.0.1 and opens it
