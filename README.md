@@ -1,0 +1,38 @@
+# AI钱包管家 ai-wallet-guard
+
+[中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
+
+**装在电脑上的 AI 账单守门员**：本地记录各 AI 工具（Cursor / Claude / ChatGPT / DeepSeek / 本地模型…）的用量与花费，设预算上限，超支提醒，月底出省钱报告。数据只存本机一个 JSON 文件，不上传、不联网、零依赖。
+
+## 为什么需要它
+AI 越用越贵、账单不可控：订阅叠订阅、API 按量扣费、Agent 循环一夜烧光额度。你不知道哪次调用花了多少钱，也不知道哪个订阅整月没打开过。钱包管家把账记清楚，超了提前喊，省了多少一目了然。
+
+## 功能
+- **记账**：按工具/模型记 token 用量，内置价目表自动算钱（人民币估算），也可直接记金额
+- **预算**：每日/每月/单工具月预算上限，80% 警告、超支报警（退出码 1/2，可接脚本熔断）
+- **省钱报告**：相比全程用最贵模型省了多少、闲置订阅清单、便宜/本地模型小提示
+- **价目可改**：内置为示例价（美元/百万 token），`prices set` 按厂商官网核对后修改，汇率可调
+- **10 大语言**：中文 English 日本語 한국어 Español Français Deutsch Português Русский العربية，`--lang` 切换
+
+## 快速开始
+```bash
+pip install .            # 或直接 PYTHONPATH=src python3 -m ai_wallet_guard.cli
+ai-wallet-guard budget --daily 20 --monthly 300
+ai-wallet-guard add --tool cursor --model claude-sonnet --in 120000 --out 30000
+ai-wallet-guard add --tool chat --model deepseek-chat --cost 3.5
+ai-wallet-guard sub add --name ChatGPT-Plus --price 145 --used-days 0
+ai-wallet-guard check    # 超支检查
+ai-wallet-guard report   # 本月报告 + 省钱报告
+ai-wallet-guard demo     # 示例数据跑一遍（写进默认账本）
+ai-wallet-guard --lang en report
+```
+
+## 说明
+- 账本默认 `~/.ai-wallet-guard/ledger.json`，`--db` 可指定路径
+- 内置价目是示例估算，请以各厂商官网为准；本地模型记为 `local`（¥0）
+- 只管你自己的 Key 与订阅，不做共享额度/拼车
+
+## 路线图
+本地网关自动记账（改 Base URL 即接入）、异常循环熔断、智能路由降级到便宜/本地模型、图形面板。
+
+MIT License

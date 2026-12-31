@@ -1,0 +1,16 @@
+# حارس محفظة الذكاء الاصطناعي ai-wallet-guard
+
+[中文](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [العربية](README.ar.md)
+
+سجل محلي لاستخدام وتكلفة أدوات الذكاء الاصطناعي: ميزانيات، تنبيهات تجاوز (رموز خروج)، تقرير توفير واشتراكات غير مستخدمة. البيانات في ملف JSON محلي فقط، بدون تبعيات.
+
+## Usage
+```bash
+pip install .
+ai-wallet-guard --lang ar budget --daily 20 --monthly 300
+ai-wallet-guard --lang ar add --tool cursor --model claude-sonnet --in 120000 --out 30000
+ai-wallet-guard --lang ar check
+ai-wallet-guard --lang ar report
+```
+
+Full documentation: [README.md](README.md) (Chinese). Built-in prices are examples (USD per 1M tokens); verify with vendors and edit via `prices set`. MIT License.

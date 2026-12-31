@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-wallet-guard"
+version = "0.1.0"
+description = "Local AI wallet guard: track AI tool usage/cost, budgets, overspend alerts, savings reports. 10 languages."
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+ai-wallet-guard = "ai_wallet_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
