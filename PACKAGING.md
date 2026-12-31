@@ -18,7 +18,7 @@
 ## 维护者：自动打包发布
 推一个版本 tag 即自动打包三系统并发布到 Releases：
 ```bash
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.2.0 && git push origin v0.2.0
 ```
 GitHub Actions（`.github/workflows/build-release.yml`）会在 Windows/macOS/Linux 上用 PyInstaller 打单文件，
 产物 `ai-wallet-guard-windows.exe` / `ai-wallet-guard-macos` / `ai-wallet-guard-linux` 自动上传到该 tag 的 Release。
@@ -33,6 +33,8 @@ pyinstaller --onefile --name ai-wallet-guard --paths src pack_entry.py
 
 ## 图形窗口
 
-- 双击 exe（无参数）打开 tkinter 图形窗口，填字段点按钮即可用；Windows 打包带 `--windowed`，无黑框。
+- 双击程序（无参数）打开简约窗口（白底、浅灰侧边栏、胶囊按钮，深色模式自动适配，10 大语言含阿拉伯语 RTL）：自动加载本机账本（无账本引导一键创建），一键看本月报告/预算检查、快速记一笔、保存预算；账本只存本机。窗口由本机服务 + 应用模式窗口呈现，无可用浏览器时兜底系统默认浏览器，关窗即退出；Windows 打包带 `--windowed --icon assets/icon.ico`，无黑框。
+- 在线更新：窗口自动查 GitHub Releases（`3141156041-create/ai-wallet-guard`），有新版横幅提示并可一键下载对应系统包到「下载」文件夹；侧边栏可手动检查，离线不影响使用。命令行 `update [--download]` 同理。
+- `--tk` 打开经典 tkinter 窗口；`--self-test` 无界面冒烟测试（打包流水线自动跑，防闪退）。
 - 带参数运行（如 `ai-wallet-guard-windows.exe --help`）仍走原命令行，输出显示在控制台。
-- 源码：双击 `start-windows.bat` / `start-mac.command` 或 `./start-linux.sh` 打开窗口；加参数则走命令行。
+- 源码：双击 `start-windows.bat` / `start-mac.command` 或 `./start-linux.sh` 打开窗口；加参数则走命令行（`PYTHONPATH=src python -m ai_wallet_guard --help`）。

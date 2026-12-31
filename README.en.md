@@ -15,4 +15,8 @@ ai-wallet-guard --lang en check
 ai-wallet-guard --lang en report
 ```
 
+## Window app & updates (v0.2.0)
+
+Double-clicking the downloaded binary (or running with no arguments) opens a clean minimal window that **auto-loads your local ledger** (and guides one-click creation when there is none): today/this-month spend, by-tool/by-model breakdowns, savings report and recent entries, plus **one-click monthly report / budget check**, **quick add**, and **save budget** — all in the window; a corrupt ledger is shown explicitly. Data stays on this computer. The window checks GitHub Releases for a newer version and can download it in one click (offline never blocks bookkeeping); the sidebar also has a manual check. CLI equivalents: `ai-wallet-guard update [--download]`, `--tk` for the classic window, `--self-test` for a headless smoke test (throwaway ledger). 10 UI languages including Arabic (RTL), dark mode follows the system.
+
 Full documentation: [README.md](README.md) (Chinese). Built-in prices are examples (USD per 1M tokens); verify with vendors and edit via `prices set`. MIT License.

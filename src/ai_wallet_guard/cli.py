@@ -1,8 +1,10 @@
 """CLI: ai-wallet-guard [--lang zh] [--db path] <add|budget|check|report|list|sub|prices|demo>"""
 import argparse
+import os
 import sys
 from datetime import date
 
+from . import __version__, updates
 from .core import Ledger
 from .i18n import LANGS, detect_lang, t
 
@@ -14,6 +16,8 @@ def _money(v):
 def build_parser(lang):
     p = argparse.ArgumentParser(prog="ai-wallet-guard", description=t(lang, "app_desc"))
     p.add_argument("--lang", choices=LANGS, default=None)
+    p.add_argument("--version", action="version",
+                   version=f"%(prog)s {__version__}")
     p.add_argument("--db", default=None, help="ledger JSON path")
     sub = p.add_subparsers(dest="cmd")
 
@@ -54,6 +58,10 @@ def build_parser(lang):
     pr.add_argument("--rate", type=float, default=None, help="USD->CNY rate")
 
     sub.add_parser("demo")
+
+    u = sub.add_parser("update")
+    u.add_argument("--download", action="store_true",
+                   help="download the new version into Downloads")
     return p
 
 
@@ -102,12 +110,49 @@ def _report(led, lang, month):
     return _print_check(led, lang)
 
 
+def _run_update(argv):
+    """Check GitHub Releases for a newer version; --download fetches it."""
+    import argparse as _ap
+    parser = _ap.ArgumentParser(prog="ai-wallet-guard update",
+                                description="Check for a newer version")
+    parser.add_argument("--download", action="store_true",
+                        help="download the new version into Downloads")
+    parser.add_argument("--lang", default=None)
+    args = parser.parse_args(argv)
+    zh = str(args.lang or "").lower().startswith("zh")
+    info = updates.check_software_update()
+    if info["error"]:
+        print(("检查更新失败（离线不影响使用）: " if zh else
+               "Update check failed (offline is fine): ") + info["error"])
+        return 1
+    if not info["update"]:
+        print((f"已是最新版 {info['current']}" if zh else
+               f"Already up to date ({info['current']})"))
+        return 0
+    print((f"有新版 {info['latest']}（当前 {info['current']}）: {info['url']}"
+           if zh else
+           f"New version {info['latest']} (current {info['current']}): "
+           f"{info['url']}"))
+    if args.download:
+        if not info["asset"]:
+            print("no downloadable asset for this system")
+            return 1
+        path = updates.download_update(info["asset"])
+        updates.open_path(os.path.dirname(path))
+        print(("已下载到: " if zh else "Downloaded to: ") + path)
+    return 0
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     # peek --lang for localized help
     lang = detect_lang(argv[argv.index("--lang") + 1] if "--lang" in argv[:-1] else None)
     args = build_parser(lang).parse_args(argv)
     lang = detect_lang(args.lang)
+    if args.cmd == "update":
+        return _run_update(
+            (["--download"] if args.download else []) +
+            (["--lang", lang] if lang else []))
     led = Ledger(args.db)
 
     if args.cmd == "add":
