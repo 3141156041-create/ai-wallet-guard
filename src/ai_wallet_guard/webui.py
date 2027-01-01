@@ -28,7 +28,7 @@ from .app_html import HTML, UI
 from .core import Ledger, default_db_path
 from .i18n import detect_lang
 
-TITLE = "AI Wallet Guard"
+TITLE = "AI钱包管家"
 PROFILE_DIR = "ai-wallet-guard"
 # Flat version of assets/icon.svg (same glyph, solid colour for the window).
 _ICON_SVG = (

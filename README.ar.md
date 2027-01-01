@@ -1,4 +1,4 @@
-# حارس محفظة الذكاء الاصطناعي ai-wallet-guard
+# مدير محفظة الذكاء الاصطناعي
 
 > 🖥️ **图形窗口版**：下载 Releases 的 `ai-wallet-guard-windows.exe` 后**双击即打开窗口**，填好点按钮就能用，无需命令行；带参数运行仍是原命令行。源码双击 `start-windows.bat` / `start-mac.command` 也打开窗口。
 

@@ -66,3 +66,33 @@ def t(lang, key, **kw):
     for k, v in kw.items():
         s = s.replace("{ " + k + " }", str(v)).replace("{" + k + "}", str(v))
     return s
+
+# 应用名随语言切换：与 LANGS 同序。
+APP_NAMES = (
+    "AI钱包管家",
+    "AI Wallet Guard",
+    "AI財布管理",
+    "AI 지갑 관리자",
+    "Gestor de cartera IA",
+    "Gestionnaire de portefeuille IA",
+    "KI-Geldbeutel-Manager",
+    "Gerente de carteira IA",
+    "Менеджер кошелька ИИ",
+    "مدير محفظة الذكاء الاصطناعي",
+)
+
+
+def app_name(lang=None):
+    """按语言返回应用名；未知/空语言回退中文名，不抛错。"""
+    if lang:
+        key = str(lang).strip().lower().replace("_", "-")
+        for index, code in enumerate(LANGS):
+            if key == code.lower():
+                return APP_NAMES[index]
+        base = key.split("-")[0]
+        if base == "zh":
+            return APP_NAMES[0]
+        for index, code in enumerate(LANGS):
+            if base == code.lower().split("-")[0]:
+                return APP_NAMES[index]
+    return APP_NAMES[0]

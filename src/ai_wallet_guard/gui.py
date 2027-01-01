@@ -13,7 +13,7 @@ from pathlib import Path
 
 from .cli import main as _cli_main
 
-TITLE = 'ai-wallet-guard · AI 钱包管家'
+TITLE = 'AI钱包管家'
 SUBTITLE = '记 AI 工具花了多少钱、设预算、超支提醒。先填工具/模型/金额再点记一笔，或直接看本月报告。'
 FIELDS = [{'key': 'tool', 'label': '工具名', 'hint': '如 cursor、chat'}, {'key': 'model', 'label': '模型名', 'hint': '如 claude-sonnet、deepseek-chat'}, {'key': 'cost', 'label': '这次花费 ¥（可空）'}, {'key': 'daily', 'label': '每日预算 ¥（可空）'}, {'key': 'monthly', 'label': '每月预算 ¥（可空）'}]
 ACTIONS = [('report', '📊 本月报告', False), ('check', '预算检查', False), ('list', '最近记录', False), ('add', '记一笔', True), ('budget', '保存预算', True), ('prices', '价格表', False)]  # (id, 按钮文字, 是否需确认)
